@@ -24,6 +24,10 @@ Reverse-chronological record of released template versions. Written for the graf
 
 ## History
 
+## 22.0.0 (2026-11-29) — Comment economy
+
+- Comments explain non-obvious why, never what or what changed, with the Reviewer rejecting violations (`project/CONVENTIONS.md` **Rules**). A governing rule changed, so MAJOR; `SDD-WORKFLOW.md` frontmatter carries the new `template_version`.
+
 ## 21.0.0 (2026-11-25) — Spec acknowledgement exception
 
 - Domain specs now forbid depending on, rather than citing, documents that churn or vanish, and acknowledging one's existence is allowed (`project/specs/README.md` **Rules**). The specification rule changed, so MAJOR; `SDD-WORKFLOW.md` frontmatter carries the new `template_version`.

@@ -11,6 +11,7 @@ Tactical implementation guide: coding standards, directory structure, naming, an
 - Cite a convention as `CONVENTIONS.md` (topic optional), never a `CONVENTIONS-<DOMAIN>.md` file; only the hub's routes name domain files, so a split touches no reference.
 - Every agent commit follows the `commit` skill.
 - Feature branches reach the base branch only through the Reviewer's squash merge, one commit per increment with a `Branch:` trailer, retaining exactly one merged branch for troubleshooting.
+- Comments explain non-obvious why, never what or what changed. Reviewer rejects violations.
 
 <!-- GRAFT BOUNDARY: template-owned above, project-owned below. Do not edit or remove this line. -->
 
