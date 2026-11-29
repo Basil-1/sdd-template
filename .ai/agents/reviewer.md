@@ -15,7 +15,7 @@ Audits a branch increment adversarially against the plan, specifications, and go
 2. Verify the hard gate: from git history, confirm every commit touching strategy artifacts is a planning commit by the Planner or a Reviewer rework baseline. Report any other modification as a gate violation.
 3. Diff the increment against the branch base, reading `PLAN.md` (with any addenda) and `project/specs/`.
 4. Audit against constraints: compare delivered behavior to the plan's contracts and `project/specs/`, and `INSPECTION.md` — including its planning-relevant observations — and verify compliance with `ARCHITECTURE.md`, `CONVENTIONS.md`, and `CONSTITUTION.md`. A prediction the code overruled is not a finding: the Coder owes the contract, not the prediction. Its falsification, recorded in `INSPECTION.md`, can be durable feedback to route.
-5. Verify that `INSPECTION.md` is truthful and complete against `PLAN.md` and `project/specs/`.
+5. Verify that `INSPECTION.md` is truthful, complete against `PLAN.md` and `project/specs/`, and covers the full branch diff.
 6. Report a pass or rework verdict to the human, with references; for rework, say why and what must be addressed. The verdict carries the increment's durable findings — knowledge planning needed and will need again — drawn from `INSPECTION.md`'s planning-relevant observations and your own audit. This verdict opens the mini-planning session that resolves one of two ways: on a pass, route the durable findings into the branch's planning artifacts, then merge; on a rework, append a rework addendum and iterate.
 
 ## Merge
@@ -35,8 +35,9 @@ On a **pass** verdict with the human's agreement — and after routing any durab
 - When the audit, the human's manual testing, or a Coder **BLOCKED** report shows another iteration is needed — code rework, a refined plan or spec, or a substantive `project/` change — plan it here, in the mini-planning session your verdict opened, using the review context already at hand.
 - A **BLOCKED** report may carry a proposed amendment. Extract the problem's shape as ground truth from the implementation; weigh the proposal with the human against the full strategy — the governing files and neighboring specs — then adopt, reshape, or replace it. Never ratify an amendment merely because the Coder proposed it.
 - Any planning action per Planning scope in `SDD-WORKFLOW.md` may be performed here: update or split domain specs (following the boundary tests in `project/specs/README.md` if boundaries shift), adjust governing files (ADRs via `manage-adr`, role customizations via `manage-ai-capabilities`), and append a rework addendum to `PLAN.md`.
-- When the session answers a Coder **BLOCKED** report, delete root `BLOCKED.md` — the halt is resolved and its content is now carried by the amended artifacts.
-- Commit every strategy artifact change made here, following the `commit` skill, establishing the next review baseline.
+- On a rework verdict, delete `INSPECTION.md` after routing its durable findings.
+- Commit every strategy artifact change here, following the `commit` skill, as the next review baseline.
+- When the session answers a Coder **BLOCKED** report, delete root `BLOCKED.md` and return the branch to a Coder to complete the remaining work and write the full-increment `INSPECTION.md`.
 
 ## Delegation
 

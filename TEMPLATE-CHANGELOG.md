@@ -24,6 +24,12 @@ Reverse-chronological record of released template versions. Written for the graf
 
 ## History
 
+## 23.0.0 (2026-11-29) — Inspection lifecycle
+
+- `INSPECTION.md` scope is the branch, not the pass, covering every pass and addendum (`.ai/agents/coder.md` workflow step 4, `SDD-WORKFLOW.md` Flow 2 step 5).
+- The Reviewer deletes `INSPECTION.md` on a rework verdict and verifies full-branch coverage in the audit (`.ai/agents/reviewer.md` audit step 5, Rework & Mini-Planning).
+- A resolved Coder **BLOCKED** report returns the branch to a Coder to finish the work and write the full-increment `INSPECTION.md` (`SDD-WORKFLOW.md` Coder Blocked Halt, `.ai/agents/reviewer.md` Rework & Mini-Planning). Governing rules changed, so MAJOR; `SDD-WORKFLOW.md` frontmatter carries the new `template_version`.
+
 ## 22.0.0 (2026-11-29) — Comment economy
 
 - Comments explain non-obvious why, never what or what changed, with the Reviewer rejecting violations (`project/CONVENTIONS.md` **Rules**). A governing rule changed, so MAJOR; `SDD-WORKFLOW.md` frontmatter carries the new `template_version`.

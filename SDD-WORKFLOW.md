@@ -1,5 +1,5 @@
 ---
-template_version: 22.0.0
+template_version: 23.0.0
 ---
 
 # SDD Workflow
@@ -68,18 +68,18 @@ The Reviewer already holds the adversarial mindset and the review context, so th
 
 1. **`project/` updates** per Planning scope, with the human's agreement.
 2. **Rework addendum**: the Reviewer appends to `PLAN.md` why rework is required and what must change to match the revised `project/` files.
-3. The Reviewer commits these strategy artifacts on the feature branch as the next baseline.
+3. The Reviewer commits these strategy artifacts on the feature branch as the next baseline, deleting `INSPECTION.md` with them.
 
-### 5. Rework Pass and Re-Review (Fresh Coder, then Reviewer)
+### 5. Rework Pass and Re-Review (Coder, then Reviewer)
 
-1. A fresh **Coder** session runs Flow 1 step 3 unchanged — it need not know this is a rework — and regenerates `INSPECTION.md` fresh so it describes the full branch increment.
+1. A **Coder** runs Flow 1 step 3 unchanged — it need not know this is a rework — and writes `INSPECTION.md` for the entire branch increment.
 2. The **Reviewer** reruns Flow 1 step 4. Steps 4–5 repeat until a pass and successful manual verification.
 
 ## Coder Blocked Halt
 
 Working autonomously, the Coder may report **BLOCKED** rather than guess, per its protocol in `.ai/agents/coder.md`; the report is written to root `BLOCKED.md`, sibling of `PLAN.md`. On a BLOCKED report, the human routes it to the **Reviewer**, whose mini-planning session (Flow 2, Step 4) resolves it.
 
-When the block is a gap in a governing artifact, the report carries the problem's shape and may carry a proposed amendment, drafted by the Coder from the clearest view of its specific shape. The Reviewer extracts that ground truth, then shapes the ratified amendment with the human against the big picture the Coder does not hold. The resolution lands in the planning artifacts on the branch: a clarified or re-scoped spec, an adjusted governing file, or a rework addendum to `PLAN.md`; the Reviewer commits it and deletes `BLOCKED.md`. A fresh Coder session then executes it as a normal rework pass.
+When the block is a gap in a governing artifact, the report carries the problem's shape and may carry a proposed amendment, drafted by the Coder from the clearest view of its specific shape. The Reviewer extracts that ground truth, then shapes the ratified amendment with the human against the big picture the Coder does not hold. The resolution lands in the planning artifacts on the branch: a clarified or re-scoped spec, an adjusted governing file, or a rework addendum to `PLAN.md`; the Reviewer commits it as the next baseline and deletes `BLOCKED.md`. The branch then returns to a Coder to complete the work and write the full-increment `INSPECTION.md`.
 
 No `INSPECTION.md` is produced for halted work; partial work stands as committed and is inspectable. A halt after exhausting doable work is a successful overnight outcome, not a failure. A gap the remaining work does not depend on is not a halt: the Coder records it in `INSPECTION.md` as a planning-relevant observation for the Reviewer's triage.
 
