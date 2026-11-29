@@ -24,6 +24,10 @@ Reverse-chronological record of released template versions. Written for the graf
 
 ## History
 
+## 24.0.0 (2026-11-29) — One addendum per review turn
+
+- Each review turn appends a single numbered `## Addendum` to `PLAN.md` consolidating every topic agreed that turn (`SDD-WORKFLOW.md` Flow 2 step 4, `.ai/agents/reviewer.md` Rework & Mini-Planning). A governing rule changed, so MAJOR; `SDD-WORKFLOW.md` frontmatter carries the new `template_version`.
+
 ## 23.1.0 (2026-11-29) — Two-loop narrative
 
 - `README.md` **How it works** now frames work as two loops — the outer a record of what is settled, the inner where revisable work is done — in branch-neutral language.

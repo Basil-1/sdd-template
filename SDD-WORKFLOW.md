@@ -1,5 +1,5 @@
 ---
-template_version: 23.1.0
+template_version: 24.0.0
 ---
 
 # SDD Workflow
@@ -67,7 +67,7 @@ Steps 1–3 are Flow 1's. The human's manual verification, alongside the Reviewe
 The Reviewer already holds the adversarial mindset and the review context, so the human plans directly with it:
 
 1. **`project/` updates** per Planning scope, with the human's agreement.
-2. **Rework addendum**: the Reviewer appends to `PLAN.md` why rework is required and what must change to match the revised `project/` files.
+2. **Rework addendum**: the Reviewer appends a single `## Addendum N` to `PLAN.md` why rework is required and what must change to match the revised `project/` files.
 3. The Reviewer commits these strategy artifacts on the feature branch as the next baseline, deleting `INSPECTION.md` with them.
 
 ### 5. Rework Pass and Re-Review (Coder, then Reviewer)
