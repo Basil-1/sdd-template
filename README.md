@@ -2,7 +2,7 @@
 
 A harness vendor-neutral, light, zero-dependency, and updateable spec-driven development workflow scaffold for projects built with AI agents.
 
-Starting a project with an AI framework is easy; keeping it coherent six months later is not. Markdown context piles up and drifts out of date, and answering a simple question forces your agent to wade through history. Documentation should be living, describing how a system works right now. Archaeological history belongs in git and the docs on `main` should always read as if the project were designed that way from day one.
+Starting a project with an AI framework is easy; keeping it coherent six months later is not. Markdown context piles up and drifts out of date, and answering a simple question forces your agent to wade through history. Documentation should be living, describing how a system works right now. Archaeological history belongs in git and the docs on the base branch should always read as if the project were designed that way from day one.
 
 - **Vendor-neutral:** Switch between the three supported harnesses freely. All agent definitions, skills, and rules live once in `.ai/`, and the harnesses all use that single source of truth.
 - **Light and zero-dependency:** No CLI to install, no background daemon, and no stack opinions smuggled into your repository.
@@ -32,9 +32,18 @@ Strategy artifacts are the written state of the project's present and future, st
 
 ## How it works
 
-- The Planner evolves strategy on the base branch and chambers each increment on a feature branch by updating domain specs and writing `PLAN.md`.
-- The Coder builds against that plan, writing `INSPECTION.md` when finished or `BLOCKED.md` if it hits a problem.
-- The Reviewer audits the branch adversarially, triggers in-branch rework addendums if something misses, and squash-merges once everything passes.
+Spec-driven development means your specifications define the system before code is written, and the code is verified against them before it lands. Instead of custom CLI tools or rigid frameworks, this template delivers that discipline using plain Markdown files, git branches, and role boundaries.
+
+Work moves through two loops:
+
+- **The outer loop** advances one settled **increment** at a time. Every merge lands as a single squash commit, leaving your living specs, and architecture docs reading as if the project were designed that way from day one.
+- **The inner loop (feature branches)** is where **revision** happens: the space where a conclusion has not yet been reached. Revisions from the project being understood are done without marking the settled record until you are ready to stand behind the increment.
+
+You drive the phase transitions while three agent roles protect the boundary between specs and code:
+
+- **Planner:** Evolves project strategy on the base branch, then scopes an increment on a feature branch by updating the domain specs in `project/specs/` and writing `PLAN.md`.
+- **Coder:** Implements the code against `PLAN.md` and the unfulfilled specs. When finished, it writes `INSPECTION.md`.
+- **Reviewer:** Audits the branch diff adversarially against the specs and plan, leads any in-branch revision planning, and squash-merges into the base branch once everything passes.
 
 Full details, including the rework loop and subagent delegation rules, live in [`SDD-WORKFLOW.md`](SDD-WORKFLOW.md).
 

@@ -1,5 +1,5 @@
 ---
-template_version: 23.0.0
+template_version: 23.1.0
 ---
 
 # SDD Workflow

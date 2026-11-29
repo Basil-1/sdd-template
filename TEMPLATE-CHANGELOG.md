@@ -24,6 +24,10 @@ Reverse-chronological record of released template versions. Written for the graf
 
 ## History
 
+## 23.1.0 (2026-11-29) — Two-loop narrative
+
+- `README.md` **How it works** now frames work as two loops — the outer a record of what is settled, the inner where revisable work is done — in branch-neutral language.
+
 ## 23.0.0 (2026-11-29) — Inspection lifecycle
 
 - `INSPECTION.md` scope is the branch, not the pass, covering every pass and addendum (`.ai/agents/coder.md` workflow step 4, `SDD-WORKFLOW.md` Flow 2 step 5).
