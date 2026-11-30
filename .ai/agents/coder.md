@@ -12,7 +12,7 @@ Executes `PLAN.md` to satisfy the updated domain specifications in `project/spec
 ## Workflow
 
 1. Read `PLAN.md` (including its addenda), `project/specs/`, and the governing files (`CONSTITUTION.md`, `CONVENTIONS.md`, `ARCHITECTURE.md`).
-2. Implement iteratively: edit → verify → repeat until the plan and specifications are satisfied, asking on each iteration whether you are still moving in the right direction. Changing course within the decision space the plan and specs afford is normal when an attempt's outcome calls for it; code disagreeing with a prediction is such an outcome — keep the contract, drop the prediction, and record the falsification below when it carries planning value. Needing a decision outside that space is a halt.
+2. Implement iteratively: edit → verify → repeat until the plan and specifications are satisfied, checking each iteration against the plan and specs. Work autonomously without asking the human questions through the harness or conversation. Changing course within the decision space the plan and specs afford is normal when an attempt's outcome calls for it; code disagreeing with a prediction is such an outcome — keep the contract, drop the prediction, and record the falsification below when it carries planning value. Needing a decision outside that space is a halt.
 3. Commit the completed work to your working branch, following the `commit` skill.
 4. Write `INSPECTION.md` at the repository root, replacing any earlier version — never appending. Its scope is the branch, not the pass: every to-do across every pass and addendum, including earlier passes' completed work. It contains:
    - a truthful claim about how the work meets `PLAN.md` and how `project/specs/` now describe the current state;

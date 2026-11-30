@@ -1,5 +1,5 @@
 ---
-template_version: 24.0.0
+template_version: 25.0.0
 ---
 
 # SDD Workflow
@@ -77,7 +77,7 @@ The Reviewer already holds the adversarial mindset and the review context, so th
 
 ## Coder Blocked Halt
 
-Working autonomously, the Coder may report **BLOCKED** rather than guess, per its protocol in `.ai/agents/coder.md`; the report is written to root `BLOCKED.md`, sibling of `PLAN.md`. On a BLOCKED report, the human routes it to the **Reviewer**, whose mini-planning session (Flow 2, Step 4) resolves it.
+Working autonomously, the Coder may report **BLOCKED** rather than guess, per its protocol in `.ai/agents/coder.md`; the report is written to root `BLOCKED.md`, sibling of `PLAN.md`. This file is the only valid early yield for human attention. On a BLOCKED report, the human routes it to the **Reviewer**, whose mini-planning session (Flow 2, Step 4) resolves it.
 
 When the block is a gap in a governing artifact, the report carries the problem's shape and may carry a proposed amendment, drafted by the Coder from the clearest view of its specific shape. The Reviewer extracts that ground truth, then shapes the ratified amendment with the human against the big picture the Coder does not hold. The resolution lands in the planning artifacts on the branch: a clarified or re-scoped spec, an adjusted governing file, or a rework addendum to `PLAN.md`; the Reviewer commits it as the next baseline and deletes `BLOCKED.md`. The branch then returns to a Coder to complete the work and write the full-increment `INSPECTION.md`.
 

@@ -24,6 +24,10 @@ Reverse-chronological record of released template versions. Written for the graf
 
 ## History
 
+## 25.0.0 (2026-11-30) — File-based Coder handoff
+
+- The Coder works autonomously without asking the human through the harness or conversation, and can yield for human attention only through `BLOCKED.md` (`.ai/agents/coder.md`, `SDD-WORKFLOW.md`). Agent behavior changed, so MAJOR; `SDD-WORKFLOW.md` frontmatter carries the new `template_version`.
+
 ## 24.0.0 (2026-11-29) — One addendum per review turn
 
 - Each review turn appends a single numbered `## Addendum` to `PLAN.md` consolidating every topic agreed that turn (`SDD-WORKFLOW.md` Flow 2 step 4, `.ai/agents/reviewer.md` Rework & Mini-Planning). A governing rule changed, so MAJOR; `SDD-WORKFLOW.md` frontmatter carries the new `template_version`.
