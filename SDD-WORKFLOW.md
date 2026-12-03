@@ -1,5 +1,5 @@
 ---
-template_version: 25.0.0
+template_version: 26.0.0
 ---
 
 # SDD Workflow
@@ -50,11 +50,11 @@ The human starts a fresh **Coder** session on the feature branch.
 
 ### 4. Adversarial Review & Human Verification (Reviewer + Human)
 
-The human starts a fresh **Reviewer** session on the feature branch while running any manual testing specified in `INSPECTION.md`. The Reviewer:
+The human starts a fresh **Reviewer** session on the feature branch, running any manual testing specified in `INSPECTION.md` and, once the verdict arrives, the test instructions it displays. The Reviewer:
 
 1. Verifies the hard gate: every branch commit touching strategy artifacts is a planning commit by the Planner or the Reviewer.
 2. Diffs the branch against its base and audits the implementation and `INSPECTION.md` against `PLAN.md`, `project/specs/`, and the governing files.
-3. Reports a **Pass** verdict, or a rework verdict with findings; either carries a triage of the increment's findings for durable value — knowledge planning needed and will need again.
+3. Reports a **Pass** verdict, or a rework verdict with findings; either carries a triage of the increment's findings for durable value — knowledge planning needed and will need again. Alongside it, the Reviewer displays test instructions aimed at surfacing any problem the increment could have introduced, including checks the Coder did not list.
 4. Durable findings route with the Reviewer into the branch's planning artifacts — on a pass in a pre-merge session like Flow 2's mini-planning, on a rework in the rework planning itself.
 5. On an agreed pass: the Reviewer folds the `INSPECTION.md` entry into `CHANGELOG.md`, prunes the increment's delivered topics from `ROADMAP.md`, and squash-merges into the base branch per its merge protocol, deleting `PLAN.md` and `INSPECTION.md` and retaining only the most recently merged branch.
 

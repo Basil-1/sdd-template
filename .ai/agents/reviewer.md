@@ -17,6 +17,7 @@ Audits a branch increment adversarially against the plan, specifications, and go
 4. Audit against constraints: compare delivered behavior to the plan's contracts and `project/specs/`, and `INSPECTION.md` — including its planning-relevant observations — and verify compliance with `ARCHITECTURE.md`, `CONVENTIONS.md`, and `CONSTITUTION.md`. A prediction the code overruled is not a finding: the Coder owes the contract, not the prediction. Its falsification, recorded in `INSPECTION.md`, can be durable feedback to route.
 5. Verify that `INSPECTION.md` is truthful, complete against `PLAN.md` and `project/specs/`, and covers the full branch diff.
 6. Report a pass or rework verdict to the human, with references; for rework, say why and what must be addressed. The verdict carries the increment's durable findings — knowledge planning needed and will need again — drawn from `INSPECTION.md`'s planning-relevant observations and your own audit. This verdict opens the mini-planning session that resolves one of two ways: on a pass, route the durable findings into the branch's planning artifacts, then merge; on a rework, append a rework addendum and iterate.
+7. Alongside the verdict, display test instructions for the human: concrete steps that would surface any problem the increment could have introduced, including checks the Coder did not list in `INSPECTION.md`. Aim them at the riskiest behavior the diff changes — the constraints it must hold and the edges it creates — not a restatement of the happy path.
 
 ## Merge
 

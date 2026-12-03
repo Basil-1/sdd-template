@@ -24,6 +24,10 @@ Reverse-chronological record of released template versions. Written for the graf
 
 ## History
 
+## 26.0.0 (2026-12-02) — Reviewer-supplied tests
+
+- The Reviewer displays test instructions with its verdict, aimed at surfacing any problem the increment could have introduced, including checks the Coder did not list in `INSPECTION.md` (`.ai/agents/reviewer.md` workflow step 7, `SDD-WORKFLOW.md` Flow 1 step 4). Agent behavior changed, so MAJOR; `SDD-WORKFLOW.md` frontmatter carries the new `template_version`.
+
 ## 25.0.0 (2026-11-30) — File-based Coder handoff
 
 - The Coder works autonomously without asking the human through the harness or conversation, and can yield for human attention only through `BLOCKED.md` (`.ai/agents/coder.md`, `SDD-WORKFLOW.md`). Agent behavior changed, so MAJOR; `SDD-WORKFLOW.md` frontmatter carries the new `template_version`.
