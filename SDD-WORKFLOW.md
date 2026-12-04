@@ -1,5 +1,5 @@
 ---
-template_version: 27.0.0
+template_version: 28.0.0
 ---
 
 # SDD Workflow
@@ -15,7 +15,7 @@ How work moves through a project built from this template: the roles, the artifa
 
 ## Artifacts and Lifecycles
 
-**Strategy artifacts** — `PLAN.md`, everything under `project/`, and the AI capability layer (`.ai/`, `.claude/`, `.github/`, `.opencode/`, `AGENTS.md`, `CLAUDE.md`, `SDD-WORKFLOW.md`). Only planning commits write them; the Coder never does.
+**Strategy artifacts** — `PLAN.md`, everything under `project/`, and the template-owned capability files listed in [`GRAFT.md`](GRAFT.md): `.ai/`, `.github/copilot-instructions.md`, the template's agent and skill routing stubs under `.claude/`, `.github/`, and `.opencode/`, `AGENTS.md`, `CLAUDE.md`, and `SDD-WORKFLOW.md`. Only planning commits write them; the Coder never does.
 
 Every artifact is template-owned (a graft renews it) or project-owned (a graft never touches it). A split file marks the seam with one boundary line: everything up to and including it is the template's, everything below it the project's. Both halves bind equally.
 
@@ -45,7 +45,7 @@ To **chamber** an increment is to load it onto a feature branch — scoped and r
 The human starts a fresh **Coder** session on the feature branch.
 
 1. The Coder reads `PLAN.md`, the updated specs, and the governing files (`CONSTITUTION.md`, `CONVENTIONS.md`, `ARCHITECTURE.md`).
-2. Never modifying strategy artifacts, the Coder implements and verifies iteratively until `PLAN.md` and `project/specs/` are satisfied, then commits.
+2. Never modifying strategy artifacts, the Coder implements and verifies iteratively until `PLAN.md` and `project/specs/` are satisfied, then commits; project-owned files in `.claude/`, `.github/`, and `.opencode/` remain available for implementation.
 3. The Coder writes root `INSPECTION.md` fresh, per `.ai/agents/coder.md`, commits it, and hands control back to the human.
 
 ### 4. Adversarial Review & Human Verification (Reviewer + Human)

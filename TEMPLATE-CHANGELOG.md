@@ -24,6 +24,10 @@ Reverse-chronological record of released template versions. Written for the graf
 
 ## History
 
+## 28.0.0 (2026-12-04) — Project-owned vendor capabilities
+
+- Strategy artifacts and the Coder's restrictions now exclude only template-owned capability files, leaving project-owned agents, skills, workflows, hooks, and tools in `.claude/`, `.github/`, and `.opencode/` available for implementation (`SDD-WORKFLOW.md`, `.ai/agents/coder.md`, `.opencode/agents/coder.md`). The ownership boundary and agent behavior changed, so MAJOR.
+
 ## 27.0.0 (2026-12-03) — Template-file editing skill
 
 - Added `manage-template-files`, a skill for editing template-shipped files: `.ai/skills/manage-template-files.md`, with routing stubs in `.claude/`, `.github/`, and `.opencode/`. It classifies the target file, keeps project edits out of template-owned text, and sets writing rules for template text.
