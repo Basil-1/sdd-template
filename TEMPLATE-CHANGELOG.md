@@ -24,6 +24,12 @@ Reverse-chronological record of released template versions. Written for the graf
 
 ## History
 
+## 27.0.0 (2026-12-03) — Template-file editing skill
+
+- Added `manage-template-files`, a skill for editing template-shipped files: `.ai/skills/manage-template-files.md`, with routing stubs in `.claude/`, `.github/`, and `.opencode/`. It classifies the target file, keeps project edits out of template-owned text, and sets writing rules for template text.
+- `GRAFT.md` now enumerates the wholesale stubs and split `.ai/` files explicitly, and defines project content as every file the template does not ship, dropping the domain-convention, domain-spec, and ADR examples.
+- New split files and wholesale stubs change the inventories, so MAJOR.
+
 ## 26.0.0 (2026-12-02) — Reviewer-supplied tests
 
 - The Reviewer displays test instructions with its verdict, aimed at surfacing any problem the increment could have introduced, including checks the Coder did not list in `INSPECTION.md` (`.ai/agents/reviewer.md` workflow step 7, `SDD-WORKFLOW.md` Flow 1 step 4). Agent behavior changed, so MAJOR; `SDD-WORKFLOW.md` frontmatter carries the new `template_version`.
@@ -161,7 +167,7 @@ Reverse-chronological record of released template versions. Written for the graf
 
 ## 5.0.0 (2026-11-15) — One demarcation line for every split file
 
-- Defined ownership's seam as a single line — `<!-- GRAFT BOUNDARY: template-owned above, project-owned below. Do not edit or remove this line. -->` — in `SDD-WORKFLOW.md`: everything up to and including it is the template's, everything below it the project's, and no heading name marks the division. **Scaffold sections** became **Split files**, a list of filenames plus every `.ai/` agent and skill file, dropping the exhaustive section names; template-side sections can now be added, reordered, or renamed without touching the inventory. `CONSTITUTION.md`, `CONVENTIONS.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `CHANGELOG.md`, `project/adr/README.md`, and every `.ai/` agent and skill file all carry the line.
+- Defined ownership's seam in `SDD-WORKFLOW.md` with a single GRAFT BOUNDARY comment: everything up to and including it is template-owned, everything below it is project-owned, and heading names no longer mark the division. **Scaffold sections** became **Split files**, a list of filenames plus every `.ai/` agent and skill file, dropping the exhaustive section names; template-side sections can now be added, reordered, or renamed without touching the inventory. `CONSTITUTION.md`, `CONVENTIONS.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `CHANGELOG.md`, `project/adr/README.md`, and every `.ai/` agent and skill file all carry the line.
 - Graft steps 3 and 4 now read the line mechanically: a local modification is any later change to a wholesale file or to the text at or above a split file's boundary line, and replacement runs up to and including it. `manage-ai-capabilities` states the same rule for the `.ai/` files, and its description — in all four mirrored copies — points at the boundary line rather than at a named section.
 - Fixed a contradicted ownership entry: `project/adr/README.md` was listed wholesale while the ADR index rows were listed as project content, so a graft would have wiped the project's index. The file is a split file like the rest; its `## Index` moved below the boundary line to the end of the file, and Authoring's "append one row to the index above" points there.
 - Ownership moved from section names to a marker, and the ADR index changed hands, so MAJOR.
