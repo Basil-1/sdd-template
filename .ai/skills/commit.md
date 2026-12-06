@@ -7,13 +7,13 @@ description: The commit protocol for every agent, in any identity, branched or n
 
 ## Message
 
-Unless superseded by the Reviewer's merge protocol or a direct human request, give a commit the smallest possible low-entropy narrative: a subject naming the change, plus a body only when it holds metadata of durable value beyond what the diff shows — the why, a decision, a caveat.
+Unless superseded by the [checkpoint merge procedure](internal/checkpoint-merge.md) or a direct human request, give a commit the smallest possible low-entropy narrative: a subject naming the change, plus a body only when it holds metadata of durable value beyond what the diff shows — the why, a decision, a caveat.
 
 ## Attribution Trailers
 
 End every commit message with a trailer block — blank line before it, one `Key: value` per line — stating what the harness actually exposes:
 
-- `Agent:` the identity you run as — `planner`, `coder`, `reviewer`, or `basic` for none of the three; subagents use the `<parent>-subagent` form assigned by the [internal subagent skill](internal/subagent.md).
+- `Agent:` the identity you run as — `planner`, `coder`, or `basic` for neither; subagents use the `<parent>-subagent` form assigned by the [internal subagent skill](internal/subagent.md).
 - `Harness:` the agent harness you run in.
 - `Model:` the model you run on.
 - `Human:` the initials of the human you act for, when the harness identifies them.

@@ -19,7 +19,7 @@ You need git and one of the supported harnesses: OpenCode V2, Claude Code, or Gi
 1. Get the whole repo minus the template's `.git/`, `README.md`, `TEMPLATE-CHANGELOG.md`, and `CONTRIBUTING.md` into your project. You can click **Use this template** on GitHub so your repo starts with a clean first commit and delete the last three files, or clone the repo and copy everything else over.
 2. `git init` (if cloning) and write your own `README.md`.
 3. Open a session with the `planner` agent and work through the vision together to populate the initial strategy artifacts.
-4. Chamber (scope and write up) your first increment into `PLAN.md`. Follow [`SDD-WORKFLOW.md`](SDD-WORKFLOW.md) through coding, adversarial review, rework, and squash-merge.
+4. Chamber (scope and write up) your first increment into `PLAN.md`. Follow [`SDD-WORKFLOW.md`](SDD-WORKFLOW.md) through coding, adversarial audit, rework, and squash-merge.
 
 ## Strategy artifacts
 
@@ -39,11 +39,10 @@ Work moves through two loops:
 - **The outer loop** advances one settled **increment** at a time. Every merge lands as a single squash commit, leaving your living specs, and architecture docs reading as if the project were designed that way from day one.
 - **The inner loop (feature branches)** is where **revision** happens: the space where a conclusion has not yet been reached. Revisions from the project being understood are done without marking the settled record until you are ready to stand behind the increment.
 
-You drive the phase transitions while three agent roles protect the boundary between specs and code:
+You drive the phase transitions while two agent roles protect the boundary between specs and code:
 
-- **Planner:** Evolves project strategy on the base branch, then scopes an increment on a feature branch by updating the domain specs in `project/specs/` and writing `PLAN.md`.
+- **Planner:** Evolves project strategy on the base branch, scopes increments, audits completed branch work, resolves rework, and squash-merges at human-called checkpoints.
 - **Coder:** Implements the code against `PLAN.md` and the unfulfilled specs. When finished, it writes `INSPECTION.md`.
-- **Reviewer:** Audits the branch diff adversarially against the specs and plan, leads any in-branch revision planning, and squash-merges into the base branch once everything passes.
 
 Full details, including the rework loop and subagent delegation rules, live in [`SDD-WORKFLOW.md`](SDD-WORKFLOW.md).
 
@@ -53,7 +52,7 @@ The template enforces workflow invariants that hold regardless of your language 
 
 ## Upgrading existing projects
 
-Each release is tagged and tracked via `template_version` in `SDD-WORKFLOW.md` frontmatter. When a newer version drops, a plain agent session (outside the three workflow roles) following [`.ai/skills/internal/graft.md`](.ai/skills/internal/graft.md) brings its updates into your project without touching your project-owned content.
+Each release is tagged and tracked via `template_version` in `SDD-WORKFLOW.md` frontmatter. When a newer version drops, a plain agent session (outside the two workflow roles) following [`.ai/skills/internal/graft.md`](.ai/skills/internal/graft.md) brings its updates into your project without touching your project-owned content.
 
 ## License
 

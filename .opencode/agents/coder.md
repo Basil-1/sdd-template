@@ -17,9 +17,6 @@ permissions:
     resource: .claude/agents/planner.md
     effect: deny
   - action: edit
-    resource: .claude/agents/reviewer.md
-    effect: deny
-  - action: edit
     resource: .claude/skills/commit/SKILL.md
     effect: deny
   - action: edit
@@ -38,9 +35,6 @@ permissions:
     resource: .github/agents/planner.md
     effect: deny
   - action: edit
-    resource: .github/agents/reviewer.md
-    effect: deny
-  - action: edit
     resource: .github/skills/commit/SKILL.md
     effect: deny
   - action: edit
@@ -54,9 +48,6 @@ permissions:
     effect: deny
   - action: edit
     resource: .opencode/agents/planner.md
-    effect: deny
-  - action: edit
-    resource: .opencode/agents/reviewer.md
     effect: deny
   - action: edit
     resource: .opencode/skills/commit/SKILL.md
