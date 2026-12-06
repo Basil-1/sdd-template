@@ -27,6 +27,12 @@ Reverse-chronological record of released template versions. Written for the graf
 
 ## History
 
+## 29.0.0 (2026-12-06) — Planner-led increment workflow
+
+- The Planner now performs increment audits, resolves rework, and runs checkpoint merges; the Reviewer role is removed (`SDD-WORKFLOW.md`, `.ai/agents/{coder,planner,reviewer}.md`, `.ai/skills/internal/{audit-increment,checkpoint-merge}.md`, `.claude/`, `.github/`, `.opencode/`, `README.md`).
+- Template editing guidance now consolidates AI capability management and moves graft mechanics into an internal skill (`.ai/skills/manage-template-files.md`, `.ai/skills/manage-ai-capabilities.md`, `.ai/skills/internal/graft.md`, `GRAFT.md`, vendor stubs).
+- Clarified strategy-artifact ownership and related constraints (`AGENTS.md`, `SDD-WORKFLOW.md`, `.ai/agents/coder.md`, `.ai/skills/manage-template-files.md`, `project/CONVENTIONS.md`).
+
 ## 28.0.0 (2026-12-04) — Project-owned vendor capabilities
 
 - Strategy artifacts and the Coder's restrictions now exclude only template-owned capability files, leaving project-owned agents, skills, workflows, hooks, and tools in `.claude/`, `.github/`, and `.opencode/` available for implementation (`SDD-WORKFLOW.md`, `.ai/agents/coder.md`, `.opencode/agents/coder.md`). The ownership boundary and agent behavior changed, so MAJOR.
