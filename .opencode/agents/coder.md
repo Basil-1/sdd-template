@@ -26,9 +26,6 @@ permissions:
     resource: .claude/skills/manage-adr/SKILL.md
     effect: deny
   - action: edit
-    resource: .claude/skills/manage-ai-capabilities/SKILL.md
-    effect: deny
-  - action: edit
     resource: .claude/skills/manage-template-files/SKILL.md
     effect: deny
   - action: edit
@@ -50,9 +47,6 @@ permissions:
     resource: .github/skills/manage-adr/SKILL.md
     effect: deny
   - action: edit
-    resource: .github/skills/manage-ai-capabilities/SKILL.md
-    effect: deny
-  - action: edit
     resource: .github/skills/manage-template-files/SKILL.md
     effect: deny
   - action: edit
@@ -69,9 +63,6 @@ permissions:
     effect: deny
   - action: edit
     resource: .opencode/skills/manage-adr/SKILL.md
-    effect: deny
-  - action: edit
-    resource: .opencode/skills/manage-ai-capabilities/SKILL.md
     effect: deny
   - action: edit
     resource: .opencode/skills/manage-template-files/SKILL.md
