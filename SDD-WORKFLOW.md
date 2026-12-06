@@ -15,7 +15,7 @@ How work moves through a project built from this template: the roles, the artifa
 
 ## Artifacts and Lifecycles
 
-**Strategy artifacts** — `PLAN.md`, everything under `project/`, and the template-owned capability files listed in [`GRAFT.md`](GRAFT.md): `.ai/`, `.github/copilot-instructions.md`, the template's agent and skill routing stubs under `.claude/`, `.github/`, and `.opencode/`, `AGENTS.md`, `CLAUDE.md`, and `SDD-WORKFLOW.md`. Only planning commits write them; the Coder never does.
+**Strategy artifacts** — `PLAN.md`, everything under `project/`, and the template-owned files and regions listed in [`GRAFT.md`](GRAFT.md): `.ai/`, `.github/copilot-instructions.md`, the template's agent and skill routing stubs under `.claude/`, `.github/`, and `.opencode/`, `AGENTS.md`, `CLAUDE.md`, and `SDD-WORKFLOW.md`. Only planning commits write them; the Coder never does.
 
 Every artifact is template-owned (a graft renews it) or project-owned (a graft never touches it). A split file marks the seam with one boundary line: everything up to and including it is the template's, everything below it the project's. Both halves bind equally.
 

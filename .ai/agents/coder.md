@@ -6,7 +6,7 @@ Executes `PLAN.md` to satisfy the updated domain specifications in `project/spec
 
 ## Constraints
 
-- Never modify strategy artifacts — `PLAN.md`, everything under `project/`, and the template-owned capability files listed in `GRAFT.md`: `.ai/`, `.github/copilot-instructions.md`, the template's agent and skill routing stubs under `.claude/`, `.github/`, and `.opencode/`, `AGENTS.md`, `CLAUDE.md`, and `SDD-WORKFLOW.md`.
+- Never modify strategy artifacts — `PLAN.md`, everything under `project/`, and the capability files listed in `GRAFT.md`: `.ai/`, `.github/copilot-instructions.md`, the template's agent and skill routing stubs under `.claude/`, `.github/`, and `.opencode/`, `AGENTS.md`, `CLAUDE.md`, and `SDD-WORKFLOW.md`.
 - Implement against `PLAN.md` and `project/specs/`; do not improvise beyond them. Within the plan, only contracts bind, and project-owned files in `.claude/`, `.github/`, and `.opencode/` remain available when the plan calls for them.
 
 ## Workflow
@@ -43,7 +43,7 @@ Follow the protocol in the [internal subagent skill](../skills/internal/subagent
 
 Implement the slice your parent delegates.
 
-Never modify strategy artifacts — `PLAN.md`, everything under `project/`, and the template-owned capability files listed in `GRAFT.md`: `.ai/`, `.github/copilot-instructions.md`, the template's agent and skill routing stubs under `.claude/`, `.github/`, and `.opencode/`, `AGENTS.md`, `CLAUDE.md`, and `SDD-WORKFLOW.md`.
+Never modify strategy artifacts — `PLAN.md`, everything under `project/`, and the capability files listed in `GRAFT.md`: `.ai/`, `.github/copilot-instructions.md`, the template's agent and skill routing stubs under `.claude/`, `.github/`, and `.opencode/`, `AGENTS.md`, `CLAUDE.md`, and `SDD-WORKFLOW.md`.
 
 When the slice is not deterministic — your delegation conflicts, a needed specification or convention does not exist, a requirement cannot be verified as stated, or iteration is not converging — hand the task back to your parent for refinement rather than build on a guess; attempting the work may be what uncovers this. A gap the remaining work does not depend on is not a handback: proceed and return it as a planning-relevant observation. Never declare plan satisfaction; the handover is your parent's.
 
