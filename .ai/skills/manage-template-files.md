@@ -1,13 +1,13 @@
 ---
 name: manage-template-files
-description: Safely edits template files and manages AI capability stubs, preserving ownership boundaries and vendor alignment. Use before changing AGENTS.md, SDD-WORKFLOW.md, CONSTITUTION.md, CONVENTIONS.md, ARCHITECTURE.md, ROADMAP.md, CHANGELOG.md, project/adr/README.md, .ai/skills/internal/subagent.md, .ai/agents/coder.md, .ai/agents/planner.md, .ai/agents/reviewer.md, .ai/skills/commit.md, .ai/skills/manage-adr.md, or .ai/skills/manage-template-files.md.
+description: Safely edits template files and manages AI capability stubs, preserving ownership boundaries and vendor alignment. Use before changing AGENTS.md, SDD-WORKFLOW.md, CONSTITUTION.md, CONVENTIONS.md, ARCHITECTURE.md, ROADMAP.md, CHANGELOG.md, project/adr/README.md, .ai/skills/internal/graft.md, .ai/skills/internal/subagent.md, .ai/agents/coder.md, .ai/agents/planner.md, .ai/agents/reviewer.md, .ai/skills/commit.md, .ai/skills/manage-adr.md, or .ai/skills/manage-template-files.md.
 ---
 
 # manage-template-files
 
 ## Scope
 
-Use this skill before editing the contents of any file shipped by this template. It governs authoring and maintenance, not grafting template updates; follow `GRAFT.md` for a graft.
+Use this skill before editing the contents of any file shipped by this template. It governs authoring and maintenance, not grafting template updates; follow `.ai/skills/internal/graft.md` for a graft.
 
 Agent and skill behavior lives only in `.ai/`; vendor files route to it without duplicating behavior.
 
@@ -17,7 +17,7 @@ Agent and skill behavior lives only in `.ai/`; vendor files route to it without 
 ## Editing
 
 1. Check `SDD-WORKFLOW.md` for authority, role constraints, and specific rules.
-2. Check `GRAFT.md` to determine if the target file is wholesale, split, or project content.
+2. Check `.ai/skills/internal/graft.md` to determine if the target file is wholesale, split, or project content.
 3. In a split file, the `GRAFT BOUNDARY` line belongs to the template-owned region; text below it belongs to the project. Above that line, as well as in wholesale files, do not edit template-owned text in a project as this will complicate future grafting and risk degrading the SDD workflow.
 4. The agent changes only what the request requires and edits another file only when the request names it or leaving it unchanged would make the result incomplete or inconsistent.
 

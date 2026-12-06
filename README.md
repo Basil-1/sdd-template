@@ -53,7 +53,7 @@ The template enforces workflow invariants that hold regardless of your language 
 
 ## Upgrading existing projects
 
-Each release is tagged and tracked via `template_version` in `SDD-WORKFLOW.md` frontmatter. When a newer version drops, a plain agent session (outside the three workflow roles) following [`GRAFT.md`](GRAFT.md) brings its updates into your project without touching your project-owned content.
+Each release is tagged and tracked via `template_version` in `SDD-WORKFLOW.md` frontmatter. When a newer version drops, a plain agent session (outside the three workflow roles) following [`.ai/skills/internal/graft.md`](.ai/skills/internal/graft.md) brings its updates into your project without touching your project-owned content.
 
 ## License
 

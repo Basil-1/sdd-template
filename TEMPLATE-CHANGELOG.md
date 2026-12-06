@@ -10,7 +10,10 @@ Reverse-chronological record of released template versions. Written for the graf
 - Entries describe delivered template changes and name the governing files they touch.
 - The version bump and its entry ship in the same change set as the change; there is no separate release step.
 - The release commit carries a lightweight tag naming its version (`git tag X.Y.Z <commit>`), and tags travel with pushes to the remote.
-- Version tiers follow the mapping in `GRAFT.md` under **Template Versioning**.
+- **MAJOR** — any change to the meaning of the governing text: rules, roles, artifact lifecycles, ownership boundaries, the graft protocol, or the inventories. Projects build local practice against this text, so changing it is breaking.
+- **MINOR** — purely additive text that alters no rule and no inventory: new guidance, expanded rationale, new project placeholders.
+- **PATCH** — meaning-preserving corrections: typos, grammar, and clarity edits that leave every rule behaving as before.
+- A change between tiers takes the higher tier.
 - One bullet per change, naming the files touched; no rationale beyond a clause.
 - The 1.0.0 baseline entry carries no date: it was never a marked release.
 

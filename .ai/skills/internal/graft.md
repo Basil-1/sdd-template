@@ -2,14 +2,9 @@
 
 How a project adopts improvements from a newer version of the template it was built from, and how the template is versioned.
 
-## Template Versioning
+## Template Releases
 
-The template is versioned semantically; the version lives in `SDD-WORKFLOW.md` frontmatter (`template_version`) and names the template as a whole. That frontmatter sits above the file's boundary line, which a graft replaces, so every project carries its template version. The version location and the release tags below are what a grafting agent needs; the tiers are for release authors.
-
-- **MAJOR** — any change to the meaning of the governing text: rules, roles, artifact lifecycles, ownership boundaries, the graft protocol, or the inventories. Projects build local practice against this text, so changing it is breaking.
-- **MINOR** — purely additive text that alters no rule and no inventory: new guidance, expanded rationale, new project placeholders.
-- **PATCH** — meaning-preserving corrections: typos, grammar, and clarity edits that leave every rule behaving as before.
-- A change between tiers takes the higher tier.
+The template is versioned semantically; the version lives in `SDD-WORKFLOW.md` frontmatter (`template_version`) and names the template as a whole. That frontmatter sits above the file's boundary line, which a graft replaces, so every project carries its template version. A grafting agent needs the version location and release source.
 
 Releases are recorded in `TEMPLATE-CHANGELOG.md` at the template repository root, newest first, and each release commit carries a lightweight git tag naming its version, pushed with the repository. That file is excluded from the scaffold copy, so projects never carry stale history; the grafting agent shallow-fetches it, `SDD-WORKFLOW.md`, and the tag for the project's own version from the template repository at <https://github.com/Basil-1/sdd-template>.
 
@@ -17,8 +12,8 @@ Releases are recorded in `TEMPLATE-CHANGELOG.md` at the template repository root
 
 The scaffold separates template-owned text from project-owned content:
 
-- **Wholesale files** — `CLAUDE.md`, `GRAFT.md`, `project/specs/README.md`, `.github/copilot-instructions.md`, `.ai/skills/internal/README.md`, and these stubs under each of `.claude/`, `.github/`, and `.opencode/`: `agents/{coder,planner,reviewer}.md` and global-skill `skills/{commit,manage-adr,manage-template-files}/SKILL.md`. Template-owned; a graft replaces them whole.
-- **Split files** — `AGENTS.md`, `SDD-WORKFLOW.md`, `CONSTITUTION.md`, `CONVENTIONS.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `CHANGELOG.md`, `project/adr/README.md`, `.ai/agents/coder.md`, `.ai/agents/planner.md`, `.ai/agents/reviewer.md`, `.ai/skills/commit.md`, `.ai/skills/internal/subagent.md`, `.ai/skills/manage-adr.md`, and `.ai/skills/manage-template-files.md`. Each carries the boundary line; a graft replaces everything up to and including it, verbatim.
+- **Wholesale files** — `CLAUDE.md`, `project/specs/README.md`, `.github/copilot-instructions.md`, `.ai/skills/internal/README.md`, and these stubs under each of `.claude/`, `.github/`, and `.opencode/`: `agents/{coder,planner,reviewer}.md` and global-skill `skills/{commit,manage-adr,manage-template-files}/SKILL.md`. Template-owned; a graft replaces them whole.
+- **Split files** — `AGENTS.md`, `SDD-WORKFLOW.md`, `CONSTITUTION.md`, `CONVENTIONS.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `CHANGELOG.md`, `project/adr/README.md`, `.ai/agents/coder.md`, `.ai/agents/planner.md`, `.ai/agents/reviewer.md`, `.ai/skills/commit.md`, `.ai/skills/internal/graft.md`, `.ai/skills/internal/subagent.md`, `.ai/skills/manage-adr.md`, and `.ai/skills/manage-template-files.md`. Each carries the boundary line; a graft replaces everything up to and including it, verbatim.
 - **Project content** — everything below a split file's boundary line, plus every file the template does not ship. Project-owned; a graft never touches them.
 - **Carried notice** — `LICENSE` is not template-owned; a graft never adds, replaces, or flags it. Drop it if you're only using the template to build your own project.  
 
@@ -32,3 +27,9 @@ To adopt template improvements, the human starts a **basic AI agent** — a plai
 4. Replace every template-owned region with the current template's. Add any template-owned file the current template ships that the project lacks, and delete any the project carries that the current template no longer ships.
 5. For each local modification found in step 3, show the human the local change beside the new template text; the human decides whether to reapply it.
 6. If the project has a policy about who does what in git, follow it. Otherwise stage the graft and don't commit, so the human can review and iterate.
+
+<!-- GRAFT BOUNDARY: template-owned above, project-owned below. Do not edit or remove this line. -->
+
+## Project Customizations
+
+<!-- Add project-specific customizations below. -->
