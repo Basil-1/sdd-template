@@ -85,7 +85,7 @@ No `INSPECTION.md` is produced for halted work; partial work stands as committed
 
 ## Delegation
 
-Any of the three roles may delegate bounded work to a subagent. The template does not prescribe when, what, or how to delegate; it supplies one behavioral floor. A subagent runs under the contract in `.ai/SUBAGENT.md`, whatever its harness identity; its parent embeds that contract verbatim in the subagent's direct instructions, followed by the role's addendum from its `## Delegation` section. The parent remains accountable for the increment, its verdict, its handover artifact, its commit, and its `Agent:` trailer. Harness front matter such as model, tools, and context control is project-supplied; an agent file a project creates under `.claude/`, `.github/`, or `.opencode/` is project content a graft never touches ([`GRAFT.md`](GRAFT.md)).
+Any of the three roles may delegate bounded work by following the protocol in [`.ai/skills/internal/subagent.md`](.ai/skills/internal/subagent.md). Harness front matter such as model, tools, and context control is project-supplied; an agent file a project creates under `.claude/`, `.github/`, or `.opencode/` is project content a graft never touches ([`GRAFT.md`](GRAFT.md)).
 
 ## Grafting and Versioning
 

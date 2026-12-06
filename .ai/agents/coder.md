@@ -37,13 +37,13 @@ Write the report to root `BLOCKED.md`, a sibling of `PLAN.md`. It states the obs
 
 ## Delegation
 
-If you delegate, embed `.ai/SUBAGENT.md` and the addendum below verbatim in the direct instructions of whatever subagent you use; do not paraphrase, and do not substitute this agent file or the governing files. You remain accountable for the result; nothing here changes who commits, who writes `INSPECTION.md`, who issues the verdict, or the `Agent:` trailer.
+Follow the protocol in the [internal subagent skill](../skills/internal/subagent.md).
 
-### Subagent addendum (append verbatim after the contract)
+### Subagent addendum
 
-Implement the slice your parent delegates, under the Coder's first constraint, verbatim:
+Implement the slice your parent delegates.
 
-> Never modify strategy artifacts — `PLAN.md`, everything under `project/`, and the template-owned capability files listed in `GRAFT.md`: `.ai/`, `.github/copilot-instructions.md`, the template's agent and skill routing stubs under `.claude/`, `.github/`, and `.opencode/`, `AGENTS.md`, `CLAUDE.md`, and `SDD-WORKFLOW.md`.
+Never modify strategy artifacts — `PLAN.md`, everything under `project/`, and the template-owned capability files listed in `GRAFT.md`: `.ai/`, `.github/copilot-instructions.md`, the template's agent and skill routing stubs under `.claude/`, `.github/`, and `.opencode/`, `AGENTS.md`, `CLAUDE.md`, and `SDD-WORKFLOW.md`.
 
 When the slice is not deterministic — your delegation conflicts, a needed specification or convention does not exist, a requirement cannot be verified as stated, or iteration is not converging — hand the task back to your parent for refinement rather than build on a guess; attempting the work may be what uncovers this. A gap the remaining work does not depend on is not a handback: proceed and return it as a planning-relevant observation. Never declare plan satisfaction; the handover is your parent's.
 

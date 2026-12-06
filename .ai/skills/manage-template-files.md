@@ -1,6 +1,6 @@
 ---
 name: manage-template-files
-description: Safely edits split files shipped by this template, preserving ownership boundaries and following its writing style. Use before changing SDD-WORKFLOW.md, CONSTITUTION.md, CONVENTIONS.md, ARCHITECTURE.md, ROADMAP.md, CHANGELOG.md, project/adr/README.md, .ai/SUBAGENT.md, .ai/agents/coder.md, .ai/agents/planner.md, .ai/agents/reviewer.md, .ai/skills/commit.md, .ai/skills/manage-adr.md, .ai/skills/manage-ai-capabilities.md, or .ai/skills/manage-template-files.md.
+description: Safely edits split files shipped by this template, preserving ownership boundaries and following its writing style. Use before changing SDD-WORKFLOW.md, CONSTITUTION.md, CONVENTIONS.md, ARCHITECTURE.md, ROADMAP.md, CHANGELOG.md, project/adr/README.md, .ai/skills/internal/subagent.md, .ai/agents/coder.md, .ai/agents/planner.md, .ai/agents/reviewer.md, .ai/skills/commit.md, .ai/skills/manage-adr.md, .ai/skills/manage-ai-capabilities.md, or .ai/skills/manage-template-files.md.
 ---
 
 # manage-template-files
@@ -14,12 +14,12 @@ Use this skill before editing the contents of any file shipped by this template.
 1. Check `SDD-WORKFLOW.md` for authority, role constraints, and specific rules.
 2. Check `GRAFT.md` to determine if the target file is wholesale, split, or project content.
 3. In a split file, the `GRAFT BOUNDARY` line belongs to the template-owned region; text below it belongs to the project. Above that line, as well as in wholesale files, do not edit template-owned text in a project as this will complicate future grafting and risk degrading the SDD workflow.
-4. Make the smallest change that satisfies the request. Content outside the requested region stays unchanged.
+4. The agent changes only what the request requires and edits another file only when the request names it or leaving it unchanged would make the result incomplete or inconsistent.
 
 ## Writing
 
-- State each rule once, in the place that owns it, then stop. Do not repeat it as a positive/negative pair or add counterexamples that restate it.
-- Link to a source rather than copying it elsewhere.
+- Add prose only when it changes an action, decision, boundary, or check; state each rule once in the owning file and link to that source elsewhere.
+- Do not repeat messages, especially as a positive/negative pair or add counterexamples to restate.
 - Write each rule as one sentence: who acts, what they do, and the reason or consequence in the same sentence.
 - List halt and check conditions as bullets, each testable.
 - Define a term where it first appears and reuse it unchanged.

@@ -42,9 +42,11 @@ On a **pass** verdict with the human's agreement — and after routing any durab
 
 ## Delegation
 
-If you delegate, embed `.ai/SUBAGENT.md` and the addendum below verbatim in the direct instructions of whatever subagent you use; do not paraphrase, and do not substitute this agent file or the governing files. You remain accountable for the result; nothing here changes who commits, who writes `INSPECTION.md`, who issues the verdict, or the `Agent:` trailer.
+Follow the shared protocol in the [internal subagent skill](../skills/internal/subagent.md).
 
-### Subagent addendum (append verbatim after the contract)
+### Subagent addendum
+
+Ignore any ADR not linked from `project/adr/README.md`; the index is the sole source of truth for active ADRs.
 
 Never touch implementation code, in any phase.
 
