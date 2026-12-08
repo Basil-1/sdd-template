@@ -27,6 +27,10 @@ Reverse-chronological record of released template versions. Written for the graf
 
 ## History
 
+## 30.0.0 (2026-12-08) — Bounded hygiene
+
+- The Coder now improves touched files without changing behavior outside `PLAN.md` contracts and records out-of-scope structural antipatterns in `INSPECTION.md`; the Planner tightens stale or ambiguous clauses in a touched domain spec while chambering (`.ai/agents/coder.md`, `.ai/agents/planner.md`). Agent rules changed, so MAJOR; `SDD-WORKFLOW.md` frontmatter carries the new `template_version`.
+
 ## 29.0.0 (2026-12-06) — Planner-led increment workflow
 
 - The Planner now performs increment audits, resolves rework, and runs checkpoint merges; the Reviewer role is removed (`SDD-WORKFLOW.md`, `.ai/agents/{coder,planner,reviewer}.md`, `.ai/skills/internal/{audit-increment,checkpoint-merge}.md`, `.claude/`, `.github/`, `.opencode/`, `README.md`).
