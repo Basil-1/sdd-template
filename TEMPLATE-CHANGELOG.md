@@ -27,6 +27,11 @@ Reverse-chronological record of released template versions. Written for the graf
 
 ## History
 
+## 31.0.0 (2026-12-08) — Brownfield adoption
+
+- Planner guidance now captures verified existing behavior when planning changes to an existing codebase, and domain specs may cover only behaviors brought under specification (`.ai/agents/planner.md`, `project/specs/README.md`).
+- Added greenfield and brownfield onboarding guidance with a guided adoption prompt; removed `CONTRIBUTING.md` (`README.md`, `BROWNFIELD.md`, `CONTRIBUTING.md`).
+
 ## 30.0.0 (2026-12-08) — Bounded hygiene
 
 - The Coder now improves touched files without changing behavior outside `PLAN.md` contracts and records out-of-scope structural antipatterns in `INSPECTION.md`; the Planner tightens stale or ambiguous clauses in a touched domain spec while chambering (`.ai/agents/coder.md`, `.ai/agents/planner.md`). Agent rules changed, so MAJOR; `SDD-WORKFLOW.md` frontmatter carries the new `template_version`.
