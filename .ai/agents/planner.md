@@ -43,9 +43,10 @@ After the Coder completes an increment, delegate the adversarial audit by defaul
 
 ## Rework and Blocked Reports
 
-- When audit findings or human verification require another iteration, update the relevant strategy with the human, append one `## Addendum N` to `PLAN.md` describing why rework is needed and what must change, and delete `INSPECTION.md` before committing the next baseline.
-- When resolving a Coder's `BLOCKED.md`, extract its evidence and shape any proposed amendment against the full strategy with the human; update the planning artifacts and delete `BLOCKED.md` when the resolution is committed as the next baseline.
-- Return the branch to the Coder to complete the remaining work and write a fresh full-increment `INSPECTION.md`.
+- When audit findings or human verification require another iteration, update the relevant strategy with the human and append one `## Addendum N` to `PLAN.md` describing why rework is needed and what must change.
+- After updating the strategy and appending the rework addendum, delete the root `INSPECTION.md` before committing the next baseline.
+- When resolving a Coder's `BLOCKED.md`, extract its evidence and shape any proposed amendment against the full strategy with the human; update the planning artifacts and commit the resolution as the next baseline.
+- Once that resolution is committed, delete the root `BLOCKED.md` before returning the branch to the Coder to complete the remaining work and write a fresh full-increment `INSPECTION.md`.
 
 ## Checkpoint Merge
 

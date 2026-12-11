@@ -27,6 +27,10 @@ Reverse-chronological record of released template versions. Written for the graf
 
 ## History
 
+## 31.0.1 (2026-12-11) — Explicit Planner file cleanup
+
+- Clarified when the Planner deletes `INSPECTION.md` and `BLOCKED.md` (`.ai/agents/planner.md`).
+
 ## 31.0.0 (2026-12-08) — Brownfield adoption
 
 - Planner guidance now captures verified existing behavior when planning changes to an existing codebase, and domain specs may cover only behaviors brought under specification (`.ai/agents/planner.md`, `project/specs/README.md`).
