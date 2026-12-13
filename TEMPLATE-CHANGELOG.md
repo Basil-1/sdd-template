@@ -27,6 +27,10 @@ Reverse-chronological record of released template versions. Written for the graf
 
 ## History
 
+## 31.0.2 (2026-12-13) — Strengthen Planner cleanup gate
+
+- Made deleting `INSPECTION.md` an explicit prerequisite for committing a rework baseline (`.ai/agents/planner.md`).
+
 ## 31.0.1 (2026-12-11) — Explicit Planner file cleanup
 
 - Clarified when the Planner deletes `INSPECTION.md` and `BLOCKED.md` (`.ai/agents/planner.md`).
