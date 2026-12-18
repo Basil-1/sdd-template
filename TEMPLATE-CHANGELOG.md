@@ -27,6 +27,12 @@ Reverse-chronological record of released template versions. Written for the graf
 
 ## History
 
+## 32.0.0 (2026-12-18) — Clean inner-loop rework
+
+- Rework and `BLOCKED.md` resolution now rewrite `PLAN.md` to contain only the remaining work and keep `project/specs/` free of abandoned clauses instead of appending `## Addendum N`; a rework pass opens with a summary of acceptable changes from the previous `INSPECTION.md` and runs in a fresh Coder session (`SDD-WORKFLOW.md`, `.ai/agents/planner.md`, `.ai/agents/coder.md`).
+- `INSPECTION.md` and the inner-loop audit now cover only the Coder's work since the latest `planner` baseline commit against the current `PLAN.md` and `project/specs/`, dropping proposed changelog text while keeping the full-branch hard-gate check (`.ai/agents/coder.md`, `.ai/skills/internal/audit-increment.md`).
+- `CHANGELOG.md` generation moves to checkpoint merge from `git diff <base>...<feature-branch>` and branch commit context, and the Planner presents every delivered branch change as the human's final review before the squash (`.ai/skills/internal/checkpoint-merge.md`, `project/CHANGELOG.md`, `SDD-WORKFLOW.md`). Agent rules and artifact behavior changed, so MAJOR; `SDD-WORKFLOW.md` frontmatter carries the new `template_version`.
+
 ## 31.0.2 (2026-12-13) — Strengthen Planner cleanup gate
 
 - Made deleting `INSPECTION.md` an explicit prerequisite for committing a rework baseline (`.ai/agents/planner.md`).

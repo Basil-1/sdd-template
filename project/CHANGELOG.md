@@ -18,7 +18,7 @@ One section per increment, newest first:
 
 - Entries describe delivered behavior, not intent.
 - Update only at merge. Do not edit during execution.
-- At merge, insert the entry proposed in `INSPECTION.md` under `## History` at the top, then delete `INSPECTION.md`.
+- At merge, derive the entry from `git diff <base>...<feature-branch>` and the branch's commit context, insert it under `## History` at the top, and delete `INSPECTION.md`.
 - One entry per branch: all changes from a branch fold into a single entry at merge.
 
 <!-- GRAFT BOUNDARY: template-owned above, project-owned below. Do not edit or remove this line. -->

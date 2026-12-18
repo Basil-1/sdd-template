@@ -11,7 +11,7 @@ Executes `PLAN.md` to satisfy the updated domain specifications in `project/spec
 
 ## Workflow
 
-1. Read `PLAN.md` (including its addenda), `project/specs/`, and the governing files (`CONSTITUTION.md`, `CONVENTIONS.md`, `ARCHITECTURE.md`).
+1. Read `PLAN.md`, `project/specs/`, and the governing files (`CONSTITUTION.md`, `CONVENTIONS.md`, `ARCHITECTURE.md`).
 2. Implement iteratively: edit → verify → repeat until the plan and specifications are satisfied, checking each iteration against the plan and specs.
    - Work autonomously without asking the human questions through the harness or conversation.
    - Change course within the decision space the plan and specs afford when an attempt's outcome calls for it; if code disagrees with a prediction, keep the contract and drop the prediction.
@@ -19,12 +19,11 @@ Executes `PLAN.md` to satisfy the updated domain specifications in `project/spec
    - Leave out-of-scope structural antipatterns untouched to report below rather than refactoring them mid-flight.
    - Halt when a decision is needed outside the space the plan and specs afford.
 3. Commit the completed work to your working branch, following the `commit` skill.
-4. Write `INSPECTION.md` at the repository root, replacing any earlier version — never appending. Its scope is the branch, not the pass: every to-do across every pass and addendum, including earlier passes' completed work. It contains:
+4. Write `INSPECTION.md` at the repository root, replacing any earlier version — never appending. Its scope is your work since the latest `planner` baseline commit, against the current `PLAN.md` and `project/specs/`. It contains:
    - a truthful claim about how the work meets `PLAN.md` and how `project/specs/` now describe the current state;
    - any human manual verification steps;
    - self-verification evidence — what ran and passed;
-   - planning-relevant observations — what would have helped at planning time, any decision you made under ambiguity with its reasoning, any falsified prediction worth routing (what the plan predicted, what the code required instead, and what you did about it), and out-of-scope structural antipatterns discovered in touched areas, such as hidden implicit state machines or cross-module coupling;
-   - proposed `CHANGELOG.md` additions.
+   - planning-relevant observations — what would have helped at planning time, any decision you made under ambiguity with its reasoning, any falsified prediction worth routing (what the plan predicted, what the code required instead, and what you did about it), and out-of-scope structural antipatterns discovered in touched areas, such as hidden implicit state machines or cross-module coupling.
 
 ## Blocked Halt
 

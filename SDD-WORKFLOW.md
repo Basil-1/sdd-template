@@ -1,5 +1,5 @@
 ---
-template_version: 31.0.2
+template_version: 32.0.0
 ---
 
 # SDD Workflow
@@ -51,11 +51,11 @@ The human starts a fresh **Coder** session on the feature branch.
 
 The Planner delegates the adversarial audit by default to a fresh `planner-subagent` using [`.ai/skills/internal/audit-increment.md`](.ai/skills/internal/audit-increment.md). The human runs the checks in `INSPECTION.md` and the targeted manual tests returned with the audit. The Planner decides the verdict with the human:
 
-1. The audit verifies the hard gate: every branch commit touching strategy artifacts is a planning commit authored by `planner` or `planner-subagent`.
-2. It diffs the branch against its base and audits the implementation and `INSPECTION.md` against `PLAN.md`, `project/specs/`, and `CONSTITUTION.md`, `CONVENTIONS.md`, and `ARCHITECTURE.md`.
+1. The audit verifies the hard gate across the full branch: every commit touching strategy artifacts is a planning commit authored by `planner` or `planner-subagent`.
+2. It diffs the Coder's work since the latest `planner` baseline commit and audits the implementation and `INSPECTION.md` against the current `PLAN.md`, `project/specs/`, and `CONSTITUTION.md`, `CONVENTIONS.md`, and `ARCHITECTURE.md`.
 3. It reports a **Pass** recommendation or evidence-backed rework findings, triages durable knowledge that planning needs and will need again, and supplies targeted manual test instructions for risky edges.
 4. On rework, the Planner resolves the findings with the human in-branch per Flow 2. On a pass, the Planner routes agreed durable findings into planning artifacts before merging.
-5. At a human-called checkpoint and agreed pass, the Planner follows [`.ai/skills/internal/checkpoint-merge.md`](.ai/skills/internal/checkpoint-merge.md) to fold the inspection into the changelog, prune delivered roadmap topics, delete `PLAN.md` and `INSPECTION.md` on the feature branch, squash-merge to base, and prune previously merged branches.
+5. At a human-called checkpoint and agreed pass, the Planner follows [`.ai/skills/internal/checkpoint-merge.md`](.ai/skills/internal/checkpoint-merge.md) to prune delivered roadmap topics, generate `CHANGELOG.md` and present all delivered branch changes for final review, delete `PLAN.md` and `INSPECTION.md` on the feature branch, squash-merge to base, and prune previously merged branches.
 
 ## Flow 2: Increment with Rework (Including Substantive `project/` Changes)
 
@@ -65,20 +65,20 @@ Steps 1–3 are Flow 1's. The human's manual verification, alongside the audit, 
 
 The Planner resolves the audit or human-verification findings in the existing branch context:
 
-1. **`project/` updates** per Planning scope, with the human's agreement.
-2. **Rework addendum**: the Planner appends a single `## Addendum N` to `PLAN.md` explaining why rework is required and what must change to match the revised strategy.
-3. The Planner commits these strategy artifacts on the feature branch as the next baseline and deletes `INSPECTION.md`.
+1. **`project/` updates** per Planning scope, with the human's agreement, removing clauses the rework abandons.
+2. **Plan rewrite**: following `.ai/agents/planner.md`, the Planner reads the previous `INSPECTION.md`, leads the first response with a summary of all acceptable changes from it, then rewrites `PLAN.md` to contain only the remaining work to be done.
+3. The Planner deletes `INSPECTION.md` before committing these strategy artifacts on the feature branch as the next baseline.
 
 ### 5. Rework Pass and Re-Audit (Coder, then Planner)
 
-1. A **Coder** runs Flow 1 step 3 unchanged — it need not know this is a rework — and writes `INSPECTION.md` for the entire branch increment.
+1. Each rework pass runs in a fresh **Coder** session. The Coder runs Flow 1 step 3 unchanged — it need not know this is a rework — and writes `INSPECTION.md` for its work since the latest `planner` baseline commit.
 2. The Planner delegates another audit per Flow 1 step 4. Steps 4–5 repeat until a pass and successful manual verification.
 
 ## Coder Blocked Halt
 
 Working autonomously, the Coder may report **BLOCKED** rather than guess, per its protocol in `.ai/agents/coder.md`; the report is written to root `BLOCKED.md`, sibling of `PLAN.md`. This file is the only valid early yield for human attention. On a BLOCKED report, the human routes it to the **Planner** for resolution using Flow 2, Step 4.
 
-When the block is a gap in a governing artifact, the report carries the problem's shape and may carry a proposed amendment, drafted by the Coder from the clearest view of its specific shape. The Planner extracts that ground truth, then shapes the ratified amendment with the human against the big picture the Coder does not hold. The resolution lands in the planning artifacts on the branch: a clarified or re-scoped spec, an adjusted governing file, or a rework addendum to `PLAN.md`; the Planner commits it as the next baseline and deletes `BLOCKED.md`. The branch then returns to a Coder to complete the work and write the full-increment `INSPECTION.md`.
+When the block is a gap in a governing artifact, the report carries the problem's shape and may carry a proposed amendment, drafted by the Coder from the clearest view of its specific shape. The Planner extracts that ground truth, then shapes the ratified amendment with the human against the big picture the Coder does not hold. The resolution lands in the planning artifacts on the branch: a clarified or re-scoped spec, an adjusted governing file, or a rewritten `PLAN.md`; the Planner removes any clauses the resolution abandons from `project/specs/`, commits the resolution as the next baseline, and deletes `BLOCKED.md`. The branch then returns to a fresh Coder session to complete the remaining work and write `INSPECTION.md` for its work since the baseline.
 
 No `INSPECTION.md` is produced for halted work; partial work stands as committed and is inspectable. A halt after exhausting doable work is a successful overnight outcome, not a failure. A gap the remaining work does not depend on is not a halt: the Coder records it in `INSPECTION.md` as a planning-relevant observation for the Planner's triage.
 
